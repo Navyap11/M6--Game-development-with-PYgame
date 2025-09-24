@@ -1,4 +1,4 @@
-#lets begin with Pygames
+#Lesson 1- lets begin with Pygames
 # ACTIVITY 1 - Create an empty pygame screen
 # import pygame
 # pygame.init()
@@ -29,7 +29,7 @@
 #             running=False
 
 
-## basic game building concept
+## Lesson 2- basic game building concept
 #Activity 1 - draw a rectectangle, a filled circle, and hollow circle
 # import pygame
 # pygame.init()
@@ -46,4 +46,44 @@
 #             running=False
 
 
-#Activity 2 - move the rectangle with arrow keys
+##Activity 2 - move the rectangle with arrow keys
+import pygame
+pygame.init()
+window=pygame.display.set_mode((900,700))
+pygame.display.set_caption("Move rectangle with arrow keys")
+running=True
+rect_x= 100 #innitial x position of rectangle
+rect_y= 100
+
+bg_color=(0,0,0)
+rect_color=(161,98,106)
+
+alt_bg_color=rect_color
+alt_rect_color= bg_color
+colors_flipped=False
+clock= pygame.time.Clock()
+while running:#while loop runs the frame continiously 
+    for event in pygame.event.get():
+        if event.type==pygame.QUIT:
+            running=False
+
+        if event.type== pygame.KEYDOWN:
+            if event.key == pygame.K_SPACE:
+                colors_flipped= not colors_flipped
+                if colors_flipped:
+                    bg_color, rect_color= alt_bg_color, alt_rect_color
+                else:
+                    bg_color, rect_color= (0,0,0), (161,98,106)
+    keys= pygame.key.get_pressed()#keys store the states of each of the keys wether they are pressed or not
+    if keys[pygame.K_LEFT]:
+        rect_x -=10
+    if keys[pygame.K_RIGHT]:
+        rect_x+=10
+    if keys[pygame.K_UP]:
+        rect_y-=10
+    if keys[pygame.K_DOWN]:
+        rect_y+=10
+    window.fill((0,0,0))
+    pygame.draw.rect(window, (161,98,106), (rect_x,rect_y,200,150))
+    pygame.display.flip()
+    clock.tick(60)#Frame rate is 60 fps #used to contol the fps
