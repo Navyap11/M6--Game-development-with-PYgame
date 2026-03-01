@@ -74,7 +74,7 @@ while running:#while loop runs the frame continiously
                     bg_color, rect_color= alt_bg_color, alt_rect_color
                 else:
                     bg_color, rect_color= (0,0,0), (161,98,106)
-    keys= pygame.key.get_pressed()#keys store the states of each of the keys wether they are pressed or not
+    keys= pygame.key.get_pressed()#keys store the states of each of the keys whether they are pressed or not
     if keys[pygame.K_LEFT]:
         rect_x -=10
     if keys[pygame.K_RIGHT]:

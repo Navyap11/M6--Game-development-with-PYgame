@@ -21,4 +21,4 @@ while running:
 
 pygame.quit()
 
-#question2: make the rectangle change to random color when space key is pressed (OPTIONAL)
+
